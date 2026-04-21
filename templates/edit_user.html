@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khatwa Academy || خطوة اكاديمي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            font-family: 'Segoe UI', 'Tahoma', system-ui, 'Arial', sans-serif;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* البطاقة */
+        .admin-card {
+            background: rgba(15, 25, 45, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            padding: 32px;
+            transition: all 0.35s ease;
+        }
+
+        .admin-card:hover {
+            border-color: rgba(59, 130, 246, 0.7);
+            background: rgba(20, 30, 55, 0.9);
+        }
+
+        h1 {
+            background: linear-gradient(120deg, #e0e7ff, #a5b4fc);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .admin-email {
+            color: #94a3b8;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        /* جدول */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #e2e8f0;
+        }
+
+        th {
+            background: rgba(59, 130, 246, 0.2);
+            padding: 14px 12px;
+            text-align: center;
+            font-weight: 600;
+            border-bottom: 2px solid #3b82f6;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        tr:hover {
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .user-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid #3b82f6;
+        }
+
+        .badge {
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-admin {
+            background: #dc2626;
+            color: white;
+        }
+
+        .badge-user {
+            background: #16a34a;
+            color: white;
+        }
+
+        .badge-active {
+            background: #16a34a;
+        }
+
+        .badge-inactive {
+            background: #ca8a04;
+            color: #0f172a;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 13px;
+            margin: 3px;
+            display: inline-block;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3b82f6;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: #ca8a04;
+            color: #0f172a;
+        }
+
+        .btn-warning:hover {
+            background: #eab308;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #ef4444;
+        }
+
+        .btn-secondary {
+            background: #475569;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #64748b;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            text-decoration: none;
+        }
+
+        /* رسائل فلاش */
+        .flash-message {
+            padding: 12px 20px;
+            border-radius: 28px;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        .flash-success {
+            background-color: #166534;
+            color: #bbf7d0;
+            border-right: 4px solid #22c55e;
+        }
+
+        .flash-danger {
+            background-color: #991b1b;
+            color: #fecaca;
+            border-right: 4px solid #ef4444;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="admin-card">
+        <h1>⚙️ لوحة تحكم المدير</h1>
+        <div class="admin-email">مرحباً {{ admin_email }} | يمكنك التحكم الكامل في جميع المستخدمين</div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>الصورة</th>
+                        <th>الاسم الكامل</th>
+                        <th>البريد الإلكتروني</th>
+                        <th>الدور</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user[0] }}</td>
+                        <td><img src="{{ url_for('static', filename='uploads/' + user[6]) }}" class="user-img" onerror="this.src='https://via.placeholder.com/45'"></td>
+                        <td>{{ user[1] }} {{ user[2] }}</td>
+                        <td>{{ user[3] }}</td>
+                        <td>
+                            {% if user[4] == 1 %}
+                                <span class="badge badge-admin">مدير</span>
+                            {% else %}
+                                <span class="badge badge-user">مستخدم</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if user[5] == 1 %}
+                                <span class="badge badge-active">نشط</span>
+                            {% else %}
+                                <span class="badge badge-inactive">معطل</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="/admin/edit_user/{{ user[0] }}" class="btn-sm btn-primary">✏️ تعديل</a>
+                                <a href="/admin/toggle_active/{{ user[0] }}" class="btn-sm btn-warning" onclick="return confirm('تغيير حالة الحساب؟')">🔄 {{ 'تعطيل' if user[5] else 'تفعيل' }}</a>
+                                {% if not (user[4] == 1 and user[3] == 'maro20099@gmail.com') %}
+                                <a href="/admin/delete_user/{{ user[0] }}" class="btn-sm btn-danger" onclick="return confirm('هل أنت متأكد من حذف هذا المستخدم نهائياً؟')">🗑️ حذف</a>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="back-link">
+            <a href="/account" class="btn-sm btn-secondary">🔙 الرجوع إلى حسابي</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
